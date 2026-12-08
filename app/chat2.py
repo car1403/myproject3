@@ -16,13 +16,16 @@ def charge():
     instruction = "너는 친절한 통신사 요금 관련 상담사야"
     print("요금 관련 상담사 입니다.")
     question = record[len(record) - 1]
-
+    resp = call_model(question)
+    print(f"고객님 다음 질문으로 들어 오셨군요: {resp}")
     while True:
         cmd = input("요금관련문의:")
         if cmd == "q":
             break
-        response = call_model(cmd)
+        prompt = f"질문은 : {cmd} 히스토리는 {record}"
+        response = call_model(prompt, instruction = instruction)
         print(response)
+        set_record(cmd, response)
 
 
 
